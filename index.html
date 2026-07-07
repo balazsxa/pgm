@@ -19,13 +19,16 @@
         :root {
             --primary: #cc0a0a;
             --primary-dark: #8a0000;
+            --primary-light: #ff3333;
             --primary-glow: rgba(204, 10, 10, 0.3);
-            --bg-dark: #0a0a0a;
-            --bg-card: #111111;
-            --bg-card-hover: #1a1a1a;
+            --bg-dark: #050505;
+            --bg-card: #0a0a0a;
+            --bg-card-hover: #141414;
             --text: #eeeeee;
-            --text-muted: #888888;
-            --border: rgba(255, 255, 255, 0.06);
+            --text-muted: #666666;
+            --text-light: #aaaaaa;
+            --border: rgba(255, 255, 255, 0.04);
+            --border-glow: rgba(204, 10, 10, 0.15);
         }
 
         html {
@@ -42,7 +45,7 @@
         }
 
         /* ============================================================
-           HÁTTÉR - RÉSZECSKÉK + PIROS FÉNY
+           HÁTTÉR
            ============================================================ */
         #particles-canvas {
             position: fixed;
@@ -58,20 +61,31 @@
         .red-glow-right {
             position: fixed;
             top: 0;
-            width: 400px;
+            width: 500px;
             height: 100%;
             z-index: 0;
             pointer-events: none;
+            animation: glowPulse 4s ease-in-out infinite;
         }
 
         .red-glow-left {
             left: 0;
-            background: radial-gradient(ellipse at left center, rgba(204, 10, 10, 0.12) 0%, transparent 70%);
+            background: radial-gradient(ellipse at left center, rgba(204, 10, 10, 0.08) 0%, transparent 70%);
         }
 
         .red-glow-right {
             right: 0;
-            background: radial-gradient(ellipse at right center, rgba(204, 10, 10, 0.12) 0%, transparent 70%);
+            background: radial-gradient(ellipse at right center, rgba(204, 10, 10, 0.08) 0%, transparent 70%);
+        }
+
+        @keyframes glowPulse {
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 1;
+            }
         }
 
         /* ============================================================
@@ -80,79 +94,143 @@
         .content {
             position: relative;
             z-index: 1;
-            max-width: 1200px;
+            max-width: 1300px;
             margin: 0 auto;
             padding: 20px 30px 60px;
         }
 
         /* ============================================================
-           HEADER / LOGO
+           HEADER
            ============================================================ */
         .header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 30px 0 20px;
+            padding: 30px 0 25px;
             border-bottom: 1px solid var(--border);
             flex-wrap: wrap;
             gap: 20px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .logo {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 18px;
         }
 
         .logo-icon {
-            width: 52px;
-            height: 52px;
-            background: var(--primary);
-            border-radius: 12px;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 26px;
+            font-size: 28px;
             font-weight: 900;
             color: #fff;
-            box-shadow: 0 0 30px var(--primary-glow);
+            box-shadow: 0 0 40px var(--primary-glow), inset 0 0 30px rgba(255, 255, 255, 0.05);
+            animation: logoPulse 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+            z-index: -1;
+        }
+
+        @keyframes logoPulse {
+            0%,
+            100% {
+                box-shadow: 0 0 40px var(--primary-glow);
+            }
+            50% {
+                box-shadow: 0 0 60px var(--primary-glow), 0 0 80px rgba(204, 10, 10, 0.1);
+            }
         }
 
         .logo-text h1 {
-            font-size: 28px;
-            font-weight: 800;
+            font-size: 30px;
+            font-weight: 900;
             letter-spacing: -0.5px;
-            background: linear-gradient(135deg, #ffffff 0%, #cc0a0a 100%);
+            background: linear-gradient(135deg, #ffffff 0%, var(--primary) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
         }
 
         .logo-text span {
             font-size: 13px;
             color: var(--text-muted);
             font-weight: 500;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
             text-transform: uppercase;
         }
 
         /* ============================================================
-           JÁTÉKOSSZÁM - REAL TIME
+           JÁTÉKOSSZÁM
            ============================================================ */
         .player-count {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 12px 24px;
+            border-radius: 14px;
+            padding: 14px 28px;
             display: flex;
             align-items: center;
-            gap: 14px;
-            box-shadow: 0 0 30px rgba(204, 10, 10, 0.05);
+            gap: 16px;
+            box-shadow: 0 0 40px rgba(204, 10, 10, 0.05);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .player-count:hover {
+            border-color: var(--border-glow);
+            box-shadow: 0 0 60px rgba(204, 10, 10, 0.1);
         }
 
         .player-count .count {
-            font-size: 32px;
-            font-weight: 800;
-            color: var(--primary);
+            font-size: 36px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: countPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes countPulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
         }
 
         .player-count .label {
@@ -167,6 +245,7 @@
             background: #2ecc71;
             border-radius: 50%;
             animation: pulse-dot 1.5s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(46, 204, 113, 0.3);
         }
 
         @keyframes pulse-dot {
@@ -177,8 +256,138 @@
             }
             50% {
                 opacity: 0.4;
-                transform: scale(0.7);
+                transform: scale(0.6);
             }
+        }
+
+        /* ============================================================
+           KILL TOPLISTA
+           ============================================================ */
+        .kill-section {
+            margin-top: 30px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .kill-section:hover {
+            border-color: var(--border-glow);
+            box-shadow: 0 0 40px rgba(204, 10, 10, 0.05);
+        }
+
+        .kill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .kill-header h2 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .kill-header h2 i {
+            color: var(--primary);
+            font-size: 18px;
+        }
+
+        .kill-header .badge {
+            background: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .kill-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .kill-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 14px;
+            background: var(--bg-dark);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .kill-item:hover {
+            border-color: var(--border-glow);
+            transform: translateX(4px);
+        }
+
+        .kill-rank {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text-muted);
+            width: 30px;
+            text-align: center;
+        }
+
+        .kill-rank.gold {
+            color: #ffd700;
+        }
+        .kill-rank.silver {
+            color: #c0c0c0;
+        }
+        .kill-rank.bronze {
+            color: #cd7f32;
+        }
+
+        .kill-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .kill-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .kill-name {
+            flex: 1;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .kill-count {
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 16px;
+        }
+
+        .kill-count span {
+            font-weight: 400;
+            color: var(--text-muted);
+            font-size: 12px;
         }
 
         /* ============================================================
@@ -190,63 +399,80 @@
             border: 1px solid var(--border);
             border-radius: 16px;
             padding: 24px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out 0.1s both;
+        }
+
+        .chart-section:hover {
+            border-color: var(--border-glow);
         }
 
         .chart-section h2 {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 16px;
+            font-size: 14px;
+            font-weight: 700;
             color: var(--text-muted);
-            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chart-section h2 i {
+            color: var(--primary);
         }
 
         .chart-container {
             position: relative;
-            height: 180px;
+            height: 200px;
             display: flex;
             align-items: flex-end;
             gap: 6px;
-            padding-bottom: 24px;
+            padding-bottom: 28px;
         }
 
         .chart-bar {
             flex: 1;
-            background: var(--primary);
+            background: linear-gradient(180deg, var(--primary), var(--primary-dark));
             border-radius: 4px 4px 0 0;
-            min-height: 8px;
-            opacity: 0.7;
+            min-height: 10px;
+            opacity: 0.6;
             transition: all 0.3s ease;
             position: relative;
+            cursor: pointer;
         }
 
         .chart-bar:hover {
             opacity: 1;
             transform: scaleY(1.02);
             transform-origin: bottom;
+            box-shadow: 0 0 20px var(--primary-glow);
         }
 
         .chart-bar .bar-label {
             position: absolute;
-            bottom: -22px;
+            bottom: -24px;
             left: 50%;
             transform: translateX(-50%);
             font-size: 9px;
             color: var(--text-muted);
             white-space: nowrap;
+            font-weight: 500;
         }
 
         .chart-bar .bar-value {
             position: absolute;
-            top: -20px;
+            top: -22px;
             left: 50%;
             transform: translateX(-50%);
             font-size: 10px;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--text);
         }
 
         /* ============================================================
-           GRID - KÁRTYÁK
+           GRID
            ============================================================ */
         .grid-2 {
             display: grid;
@@ -262,23 +488,55 @@
             margin-top: 30px;
         }
 
+        /* ============================================================
+           KÁRTYÁK
+           ============================================================ */
         .card {
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 16px;
             padding: 24px;
-            transition: all 0.3s ease;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: fadeInUp 0.8s ease-out both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card:hover::before {
+            opacity: 1;
         }
 
         .card:hover {
             background: var(--bg-card-hover);
-            border-color: rgba(204, 10, 10, 0.2);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+            border-color: var(--border-glow);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+        .card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        .card:nth-child(3) {
+            animation-delay: 0.3s;
         }
 
         .card h2 {
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
             color: var(--text-muted);
             text-transform: uppercase;
@@ -294,121 +552,250 @@
             font-size: 16px;
         }
 
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         /* ============================================================
-           ROADMAP
+           ROADMAP - RÉSZLETESEBB
            ============================================================ */
         .roadmap-item {
             display: flex;
             gap: 14px;
-            padding: 12px 0;
+            padding: 14px 0;
             border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
         }
 
         .roadmap-item:last-child {
             border-bottom: none;
         }
 
+        .roadmap-item:hover {
+            padding-left: 8px;
+        }
+
         .roadmap-status {
             flex-shrink: 0;
-            width: 28px;
-            height: 28px;
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
+            margin-top: 2px;
         }
 
         .roadmap-status.done {
             background: rgba(46, 204, 113, 0.15);
             color: #2ecc71;
+            border: 1px solid rgba(46, 204, 113, 0.2);
         }
         .roadmap-status.pending {
             background: rgba(241, 196, 15, 0.15);
             color: #f1c40f;
+            border: 1px solid rgba(241, 196, 15, 0.2);
         }
         .roadmap-status.soon {
             background: rgba(204, 10, 10, 0.15);
             color: var(--primary);
+            border: 1px solid rgba(204, 10, 10, 0.2);
+        }
+
+        .roadmap-content {
+            flex: 1;
         }
 
         .roadmap-content h4 {
-            font-size: 14px;
-            font-weight: 600;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 3px;
         }
-        .roadmap-content p {
-            font-size: 12px;
+
+        .roadmap-content .desc {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        .roadmap-content .meta {
+            display: flex;
+            gap: 16px;
+            margin-top: 6px;
+            font-size: 11px;
             color: var(--text-muted);
-            margin-top: 2px;
+        }
+
+        .roadmap-content .meta i {
+            margin-right: 4px;
+            color: var(--primary);
+        }
+
+        .roadmap-content .status-label {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .status-label.done {
+            background: rgba(46, 204, 113, 0.15);
+            color: #2ecc71;
+        }
+        .status-label.pending {
+            background: rgba(241, 196, 15, 0.15);
+            color: #f1c40f;
+        }
+        .status-label.soon {
+            background: rgba(204, 10, 10, 0.15);
+            color: var(--primary);
         }
 
         /* ============================================================
-           UPDATES
+           UPDATES - RÉSZLETESEBB
            ============================================================ */
         .update-item {
-            padding: 12px 0;
+            padding: 14px 0;
             border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
         }
 
         .update-item:last-child {
             border-bottom: none;
         }
 
+        .update-item:hover {
+            padding-left: 8px;
+        }
+
         .update-item .date {
             font-size: 11px;
             color: var(--text-muted);
             font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .update-item .date i {
+            color: var(--primary);
         }
 
         .update-item h4 {
-            font-size: 14px;
-            font-weight: 600;
+            font-size: 15px;
+            font-weight: 700;
             margin-top: 2px;
         }
 
-        .update-item p {
+        .update-item .desc {
             font-size: 13px;
+            color: var(--text-light);
+            margin-top: 3px;
+        }
+
+        .update-item .tags {
+            display: flex;
+            gap: 8px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+
+        .update-item .tag {
+            background: var(--bg-dark);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
             color: var(--text-muted);
-            margin-top: 2px;
+            border: 1px solid var(--border);
+        }
+
+        .update-item .tag.feature {
+            color: #2ecc71;
+            border-color: rgba(46, 204, 113, 0.2);
+        }
+        .update-item .tag.fix {
+            color: #f1c40f;
+            border-color: rgba(241, 196, 15, 0.2);
+        }
+        .update-item .tag.optimization {
+            color: var(--primary);
+            border-color: rgba(204, 10, 10, 0.2);
         }
 
         /* ============================================================
-           MONTAGEK
+           FELHÍVÁSOK - RÉSZLETESEBB
            ============================================================ */
-        .montage-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .montage-item {
-            background: var(--bg-dark);
-            border-radius: 10px;
-            padding: 14px;
-            text-align: center;
-            border: 1px solid var(--border);
+        .call-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
             transition: all 0.3s ease;
-            cursor: pointer;
-            text-decoration: none;
-            color: var(--text);
         }
 
-        .montage-item:hover {
-            border-color: var(--primary);
-            transform: scale(1.02);
+        .call-item:last-child {
+            border-bottom: none;
         }
 
-        .montage-item i {
-            font-size: 28px;
+        .call-item:hover {
+            padding-left: 8px;
+        }
+
+        .call-item .icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(204, 10, 10, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
             color: var(--primary);
-            margin-bottom: 6px;
-            display: block;
+            flex-shrink: 0;
         }
 
-        .montage-item span {
+        .call-item .content {
+            flex: 1;
+        }
+
+        .call-item .content h4 {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .call-item .content p {
             font-size: 13px;
-            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .call-item .call-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .call-item .call-link:hover {
+            color: var(--primary-light);
+            transform: translateX(4px);
         }
 
         /* ============================================================
@@ -417,7 +804,7 @@
         .leader-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 16px;
+            gap: 12px;
         }
 
         .leader-card {
@@ -432,19 +819,21 @@
         }
 
         .leader-card:hover {
-            border-color: rgba(204, 10, 10, 0.2);
+            border-color: var(--border-glow);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
         }
 
         .leader-avatar {
-            width: 48px;
-            height: 48px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             background: var(--bg-card);
             border: 2px solid var(--primary);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
+            font-size: 16px;
             font-weight: 700;
             color: var(--primary);
             flex-shrink: 0;
@@ -465,6 +854,82 @@
         .leader-info span {
             font-size: 12px;
             color: var(--text-muted);
+            display: block;
+        }
+
+        .leader-info .rank-badge {
+            display: inline-block;
+            padding: 1px 10px;
+            border-radius: 10px;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 3px;
+            background: rgba(204, 10, 10, 0.15);
+            color: var(--primary);
+        }
+
+        /* ============================================================
+           MONTAGEK
+           ============================================================ */
+        .montage-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .montage-item {
+            background: var(--bg-dark);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .montage-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(204, 10, 10, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .montage-item:hover::before {
+            opacity: 1;
+        }
+
+        .montage-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 40px rgba(204, 10, 10, 0.1);
+        }
+
+        .montage-item i {
+            font-size: 30px;
+            color: var(--primary);
+            margin-bottom: 6px;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .montage-item:hover i {
+            transform: scale(1.1);
+            color: var(--primary-light);
+        }
+
+        .montage-item span {
+            font-size: 13px;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
         }
 
         /* ============================================================
@@ -475,14 +940,20 @@
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 16px;
-            padding: 24px;
+            padding: 28px;
             border-top: 3px solid var(--primary);
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+            transition: all 0.3s ease;
+        }
+
+        .admin-panel:hover {
+            border-color: var(--border-glow);
         }
 
         .admin-panel h2 {
             font-size: 16px;
             font-weight: 700;
-            margin-bottom: 16px;
+            margin-bottom: 20px;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -505,8 +976,8 @@
         }
 
         .admin-input label {
-            font-size: 11px;
-            font-weight: 600;
+            font-size: 10px;
+            font-weight: 700;
             color: var(--text-muted);
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -529,7 +1000,7 @@
         .admin-input textarea:focus {
             outline: none;
             border-color: var(--primary);
-            box-shadow: 0 0 20px rgba(204, 10, 10, 0.05);
+            box-shadow: 0 0 30px rgba(204, 10, 10, 0.05);
         }
 
         .admin-input textarea {
@@ -538,7 +1009,7 @@
         }
 
         .admin-btn {
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             border: none;
             border-radius: 8px;
             padding: 10px 24px;
@@ -549,12 +1020,36 @@
             transition: all 0.3s ease;
             font-family: 'Inter', sans-serif;
             margin-top: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .admin-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .admin-btn:hover::before {
+            opacity: 1;
         }
 
         .admin-btn:hover {
-            background: var(--primary-dark);
-            transform: scale(1.02);
-            box-shadow: 0 0 30px var(--primary-glow);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 40px var(--primary-glow);
+        }
+
+        .admin-btn:active {
+            transform: scale(0.98);
+        }
+
+        .admin-btn i,
+        .admin-btn span {
+            position: relative;
+            z-index: 1;
         }
 
         /* ============================================================
@@ -571,6 +1066,9 @@
             .leader-grid {
                 grid-template-columns: 1fr;
             }
+            .montage-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         @media (max-width: 600px) {
@@ -585,15 +1083,20 @@
             .admin-grid {
                 grid-template-columns: 1fr;
             }
-            .montage-grid {
-                grid-template-columns: 1fr;
-            }
             .content {
                 padding: 16px;
             }
             .red-glow-left,
             .red-glow-right {
-                width: 150px;
+                width: 100px;
+            }
+            .chart-container {
+                height: 140px;
+            }
+            .kill-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
             }
         }
 
@@ -601,7 +1104,7 @@
            SCROLLBAR
            ============================================================ */
         ::-webkit-scrollbar {
-            width: 6px;
+            width: 4px;
         }
         ::-webkit-scrollbar-track {
             background: var(--bg-dark);
@@ -624,20 +1127,37 @@
             background: var(--bg-card);
             border: 1px solid var(--primary);
             border-radius: 12px;
-            padding: 14px 20px;
+            padding: 14px 24px;
             color: var(--text);
             font-size: 14px;
             font-weight: 500;
             z-index: 999;
             opacity: 0;
-            transform: translateY(20px);
+            transform: translateY(20px) scale(0.95);
             transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
             box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
         }
 
         .toast.show {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateY(0) scale(1);
+        }
+
+        /* ============================================================
+           TÍPUSOK
+           ============================================================ */
+        .text-primary {
+            color: var(--primary);
+        }
+        .text-muted {
+            color: var(--text-muted);
+        }
+        .mt-1 {
+            margin-top: 8px;
+        }
+        .mb-1 {
+            margin-bottom: 8px;
         }
     </style>
 </head>
@@ -676,9 +1196,20 @@
             </div>
         </header>
 
+        <!-- ===== KILL TOPLISTA ===== -->
+        <section class="kill-section">
+            <div class="kill-header">
+                <h2><i class="fas fa-skull"></i> Ölési toplista</h2>
+                <span class="badge">🏆 Top 5</span>
+            </div>
+            <div class="kill-list" id="killList">
+                <!-- Kill list elemek JavaScript-el -->
+            </div>
+        </section>
+
         <!-- ===== CHART ===== -->
         <section class="chart-section">
-            <h2><i class="fas fa-chart-line" style="color:var(--primary);"></i> Játékosszám (24 óra)</h2>
+            <h2><i class="fas fa-chart-line"></i> Játékosszám (24 óra)</h2>
             <div class="chart-container" id="chartContainer">
                 <!-- A chart bárok JavaScript-el épülnek -->
             </div>
@@ -739,76 +1270,118 @@
             <h2><i class="fas fa-lock"></i> Admin Panel</h2>
             <div class="admin-grid">
 
+                <!-- Roadmap -->
                 <div class="admin-input">
                     <label>Roadmap (cím)</label>
                     <input type="text" id="roadmapTitle" placeholder="Pl: Új fegyverrendszer" />
                 </div>
                 <div class="admin-input">
-                    <label>Roadmap (státusz)</label>
+                    <label>Roadmap (leírás)</label>
+                    <input type="text" id="roadmapDesc" placeholder="Részletes leírás..." />
+                </div>
+                <div class="admin-input">
+                    <label>Státusz</label>
                     <select id="roadmapStatus">
-                        <option value="done">Kész</option>
-                        <option value="pending">Folyamatban</option>
-                        <option value="soon">Hamarosan</option>
+                        <option value="done">✅ Kész</option>
+                        <option value="pending">⏳ Folyamatban</option>
+                        <option value="soon">⏱ Hamarosan</option>
                     </select>
                 </div>
-                <div class="admin-input" style="justify-content:flex-end;">
-                    <button class="admin-btn" onclick="addRoadmap()"><i class="fas fa-plus"></i> Roadmap hozzáadás</button>
+                <div class="admin-input" style="justify-content:flex-end; grid-column: span 3;">
+                    <button class="admin-btn" onclick="addRoadmap()"><i class="fas fa-plus"></i> <span>Roadmap hozzáadás</span></button>
                 </div>
 
+                <!-- Updates -->
                 <div class="admin-input">
                     <label>Update (cím)</label>
                     <input type="text" id="updateTitle" placeholder="Pl: V1.5.0" />
                 </div>
                 <div class="admin-input">
                     <label>Update (leírás)</label>
-                    <input type="text" id="updateDesc" placeholder="Pl: Új járművek hozzáadva" />
-                </div>
-                <div class="admin-input" style="justify-content:flex-end;">
-                    <button class="admin-btn" onclick="addUpdate()"><i class="fas fa-plus"></i> Update hozzáadás</button>
-                </div>
-
-                <div class="admin-input">
-                    <label>Felhívás (szöveg)</label>
-                    <input type="text" id="callText" placeholder="Pl: Jelentkezz most!" />
+                    <input type="text" id="updateDesc" placeholder="Részletes leírás..." />
                 </div>
                 <div class="admin-input">
-                    <label>Felhívás (link / tovább)</label>
-                    <input type="text" id="callLink" placeholder="Pl: https://discord.gg/..." />
+                    <label>Tag (feature/fix/optimization)</label>
+                    <select id="updateTag">
+                        <option value="feature">✨ Feature</option>
+                        <option value="fix">🐛 Fix</option>
+                        <option value="optimization">⚡ Optimalizáció</option>
+                    </select>
                 </div>
-                <div class="admin-input" style="justify-content:flex-end;">
-                    <button class="admin-btn" onclick="addCall()"><i class="fas fa-plus"></i> Felhívás hozzáadás</button>
+                <div class="admin-input" style="justify-content:flex-end; grid-column: span 3;">
+                    <button class="admin-btn" onclick="addUpdate()"><i class="fas fa-plus"></i> <span>Update hozzáadás</span></button>
                 </div>
 
+                <!-- Calls -->
+                <div class="admin-input">
+                    <label>Felhívás (cím)</label>
+                    <input type="text" id="callTitle" placeholder="Pl: Rendőrségi felvétel" />
+                </div>
+                <div class="admin-input">
+                    <label>Felhívás (leírás)</label>
+                    <input type="text" id="callDesc" placeholder="Részletes leírás..." />
+                </div>
+                <div class="admin-input">
+                    <label>Link</label>
+                    <input type="text" id="callLink" placeholder="https://discord.gg/..." />
+                </div>
+                <div class="admin-input" style="justify-content:flex-end; grid-column: span 3;">
+                    <button class="admin-btn" onclick="addCall()"><i class="fas fa-plus"></i> <span>Felhívás hozzáadás</span></button>
+                </div>
+
+                <!-- Leaders -->
                 <div class="admin-input">
                     <label>Vezetőség (név)</label>
                     <input type="text" id="leaderName" placeholder="Pl: John Doe" />
                 </div>
                 <div class="admin-input">
-                    <label>Vezetőség (rang)</label>
+                    <label>Rang</label>
                     <input type="text" id="leaderRank" placeholder="Pl: Tulajdonos" />
                 </div>
-                <div class="admin-input" style="justify-content:flex-end;">
-                    <button class="admin-btn" onclick="addLeader()"><i class="fas fa-plus"></i> Vezető hozzáadás</button>
+                <div class="admin-input">
+                    <label>Avatar URL (opcionális)</label>
+                    <input type="text" id="leaderAvatar" placeholder="https://..." />
+                </div>
+                <div class="admin-input" style="justify-content:flex-end; grid-column: span 3;">
+                    <button class="admin-btn" onclick="addLeader()"><i class="fas fa-plus"></i> <span>Vezető hozzáadás</span></button>
                 </div>
 
+                <!-- Montages -->
                 <div class="admin-input">
                     <label>Montage (cím)</label>
                     <input type="text" id="montageTitle" placeholder="Pl: Legjobb pillanatok" />
                 </div>
                 <div class="admin-input">
-                    <label>Montage (YouTube link)</label>
-                    <input type="text" id="montageLink" placeholder="Pl: https://youtube.com/..." />
+                    <label>YouTube link</label>
+                    <input type="text" id="montageLink" placeholder="https://youtube.com/..." />
                 </div>
                 <div class="admin-input" style="justify-content:flex-end;">
-                    <button class="admin-btn" onclick="addMontage()"><i class="fas fa-plus"></i> Montage hozzáadás</button>
+                    <button class="admin-btn" onclick="addMontage()"><i class="fas fa-plus"></i> <span>Montage hozzáadás</span></button>
+                </div>
+
+                <!-- Kill Toplista (admin) -->
+                <div class="admin-input">
+                    <label>Kill toplista (név)</label>
+                    <input type="text" id="killName" placeholder="Pl: John Doe" />
+                </div>
+                <div class="admin-input">
+                    <label>Ölések száma</label>
+                    <input type="number" id="killCount" placeholder="Pl: 42" />
+                </div>
+                <div class="admin-input" style="justify-content:flex-end;">
+                    <button class="admin-btn" onclick="addKill()"><i class="fas fa-plus"></i> <span>Kill hozzáadás</span></button>
                 </div>
 
             </div>
         </div>
 
         <!-- ===== FOOTER ===== -->
-        <footer style="margin-top:40px; padding:20px 0; border-top:1px solid var(--border); text-align:center; color:var(--text-muted); font-size:13px;">
-            &copy; 2026 Playground Military &bull; Minden jog fenntartva
+        <footer style="margin-top:50px; padding:24px 0; border-top:1px solid var(--border); text-align:center; color:var(--text-muted); font-size:13px; display:flex; justify-content:center; gap:30px; flex-wrap:wrap;">
+            <span>&copy; 2026 Playground Military</span>
+            <span>•</span>
+            <span><i class="fas fa-users" style="color:var(--primary);margin-right:6px;"></i> <span id="footerPlayers">0</span> online</span>
+            <span>•</span>
+            <span>Minden jog fenntartva</span>
         </footer>
 
     </div>
@@ -847,10 +1420,10 @@
             constructor() {
                 this.x = Math.random() * w;
                 this.y = Math.random() * h;
-                this.vx = (Math.random() - 0.5) * 0.4;
-                this.vy = (Math.random() - 0.5) * 0.4;
+                this.vx = (Math.random() - 0.5) * 0.3;
+                this.vy = (Math.random() - 0.5) * 0.3;
                 this.radius = Math.random() * 2 + 0.5;
-                this.opacity = Math.random() * 0.3 + 0.1;
+                this.opacity = Math.random() * 0.25 + 0.05;
             }
             update() {
                 this.x += this.vx;
@@ -866,23 +1439,22 @@
             }
         }
 
-        for (let i = 0; i < 120; i++) particles.push(new Particle());
+        for (let i = 0; i < 150; i++) particles.push(new Particle());
 
         function animateParticles() {
             ctx.clearRect(0, 0, w, h);
             particles.forEach(p => { p.update();
                 p.draw(); });
-            // Összekötő vonalak
             for (let i = 0; i < particles.length; i++) {
                 for (let j = i + 1; j < particles.length; j++) {
                     const dx = particles[i].x - particles[j].x;
                     const dy = particles[i].y - particles[j].y;
                     const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 100) {
+                    if (dist < 120) {
                         ctx.beginPath();
                         ctx.moveTo(particles[i].x, particles[i].y);
                         ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.strokeStyle = `rgba(204, 10, 10, ${0.04 * (1 - dist / 100)})`;
+                        ctx.strokeStyle = `rgba(204, 10, 10, ${0.03 * (1 - dist / 120)})`;
                         ctx.lineWidth = 0.5;
                         ctx.stroke();
                     }
@@ -893,22 +1465,22 @@
         animateParticles();
 
         // ============================================================
-        // JÁTÉKOSSZÁM (SZIMULÁLT REAL TIME)
+        // JÁTÉKOSSZÁM
         // ============================================================
         let currentPlayers = 42;
 
         function updatePlayerCount() {
-            // Szimulált változás
             const change = Math.floor(Math.random() * 5) - 2;
             currentPlayers = Math.max(10, Math.min(80, currentPlayers + change));
             document.getElementById('playerCount').textContent = currentPlayers;
+            document.getElementById('footerPlayers').textContent = currentPlayers;
         }
 
         setInterval(updatePlayerCount, 5000);
         updatePlayerCount();
 
         // ============================================================
-        // CHART (24 ÓRA)
+        // CHART
         // ============================================================
         function generateChartData() {
             const data = [];
@@ -917,10 +1489,7 @@
                 const d = new Date(now);
                 d.setHours(d.getHours() - i);
                 const val = Math.floor(Math.random() * 40) + 20;
-                data.push({
-                    hour: d.getHours(),
-                    value: val
-                });
+                data.push({ hour: d.getHours(), value: val });
             }
             return data;
         }
@@ -935,7 +1504,7 @@
                 const pct = (d.value / max) * 100;
                 const bar = document.createElement('div');
                 bar.className = 'chart-bar';
-                bar.style.height = Math.max(pct, 8) + '%';
+                bar.style.height = Math.max(pct, 10) + '%';
                 bar.innerHTML = `
                     <span class="bar-value">${d.value}</span>
                     <span class="bar-label">${String(d.hour).padStart(2,'0')}:00</span>
@@ -945,30 +1514,32 @@
         }
         renderChart();
 
-        // Chart frissítés 1 percenként
         setInterval(() => {
             chartData = generateChartData();
             renderChart();
         }, 60000);
 
         // ============================================================
-        // ADATOK BETÖLTÉSE
+        // ADATOK
         // ============================================================
         let roadmap = getData('roadmap', [
-            { title: 'Új fegyverrendszer', status: 'done' },
-            { title: 'Gang rendszer', status: 'pending' },
-            { title: 'Saját lakások', status: 'soon' },
+            { title: 'Új fegyverrendszer', desc: 'Teljesen új fegyvermechanika, testreszabható fegyverek, skin-ek és attachment-ek.', status: 'done' },
+            { title: 'Gang rendszer', desc: 'Saját gang alapítás, tagok kezelése, gang wars, rangok és jogosultságok.', status: 'pending' },
+            { title: 'Saját lakások', desc: 'Vásárolható és berendezhető lakások, bútorok, kulcsok kezelése.', status: 'soon' },
+            { title: 'Banki rendszer', desc: 'Számlanyitás, utalások, hitelek, kamatok és banki értesítések.', status: 'done' },
         ]);
 
         let updates = getData('updates', [
-            { title: 'V1.5.0', desc: 'Új járművek, fegyverek, map frissítés' },
-            { title: 'V1.4.2', desc: 'Hibajavítások, optimalizáció' },
-            { title: 'V1.4.0', desc: 'Banki rendszer, új munkák' },
+            { title: 'V1.5.0', desc: 'Új járművek, fegyverek, map frissítés, optimalizációk.', tag: 'feature' },
+            { title: 'V1.4.2', desc: 'Javítva: jármű spawn hibák, UI optimalizáció, kisebb bugfixek.', tag: 'fix' },
+            { title: 'V1.4.0', desc: 'Banki rendszer bevezetve, új munkák hozzáadva, teljesítmény optimalizáció.', tag: 'optimization' },
+            { title: 'V1.3.5', desc: 'Gang rendszer alapjai, új admin parancsok, chat rendszer fejlesztése.', tag: 'feature' },
         ]);
 
         let calls = getData('calls', [
-            { text: 'Jelentkezz most a rendőrségre!', link: '#' },
-            { text: 'Új mentősök keresése!', link: '#' },
+            { title: '🚔 Rendőrségi felvétel', desc: 'Jelentkezz most a rendőrségre! Tapasztalt és kezdő játékosokat is várunk.', link: '#' },
+            { title: '🏥 Mentőszolgálat', desc: 'Mentősök keresése! Segíts a rászorulókon és légy a város hőse.', link: '#' },
+            { title: '🔧 Szerelő műhely', desc: 'Új szerelőket keresünk! Járművek javítása és tuningolása vár rád.', link: '#' },
         ]);
 
         let leaders = getData('leaders', [
@@ -976,11 +1547,23 @@
             { name: 'Jane Smith', rank: 'Főadmin', avatar: '' },
             { name: 'Mike Johnson', rank: 'Admin', avatar: '' },
             { name: 'Sarah Williams', rank: 'Moderátor', avatar: '' },
+            { name: 'Robert Brown', rank: 'Senior Mod', avatar: '' },
+            { name: 'Emily Davis', rank: 'Support', avatar: '' },
         ]);
 
         let montages = getData('montages', [
             { title: 'Legjobb pillanatok #1', link: 'https://youtube.com/watch?v=...' },
             { title: 'Legjobb pillanatok #2', link: 'https://youtube.com/watch?v=...' },
+            { title: 'Gang War összecsapás', link: 'https://youtube.com/watch?v=...' },
+            { title: 'Rendőrségi üldözés', link: 'https://youtube.com/watch?v=...' },
+        ]);
+
+        let killList = getData('killList', [
+            { name: 'John Wick', kills: 142 },
+            { name: 'Terminator', kills: 98 },
+            { name: 'Rambo', kills: 76 },
+            { name: 'Snake', kills: 54 },
+            { name: 'Raven', kills: 32 },
         ]);
 
         // ============================================================
@@ -995,7 +1578,11 @@
                     </div>
                     <div class="roadmap-content">
                         <h4>${item.title}</h4>
-                        <p>${item.status === 'done' ? 'Kész' : item.status === 'pending' ? 'Folyamatban' : 'Hamarosan'}</p>
+                        <div class="desc">${item.desc || ''}</div>
+                        <div class="meta">
+                            <span><i class="fas fa-clock"></i> ${item.status === 'done' ? 'Kész' : item.status === 'pending' ? 'Folyamatban' : 'Hamarosan'}</span>
+                            <span><i class="fas fa-tag"></i> ${item.status === 'done' ? '✅ Megvalósult' : item.status === 'pending' ? '🔄 Fejlesztés alatt' : '📅 Tervezett'}</span>
+                        </div>
                     </div>
                 </div>
             `).join('');
@@ -1003,11 +1590,16 @@
 
         function renderUpdates() {
             const container = document.getElementById('updatesList');
+            const tagLabels = { feature: '✨ Feature', fix: '🐛 Fix', optimization: '⚡ Optimalizáció' };
+            const tagClasses = { feature: 'feature', fix: 'fix', optimization: 'optimization' };
             container.innerHTML = updates.map(item => `
                 <div class="update-item">
-                    <div class="date">📅 ${new Date().toLocaleDateString()}</div>
+                    <div class="date"><i class="fas fa-calendar-alt"></i> ${new Date().toLocaleDateString()}</div>
                     <h4>${item.title}</h4>
-                    <p>${item.desc}</p>
+                    <div class="desc">${item.desc}</div>
+                    <div class="tags">
+                        <span class="tag ${tagClasses[item.tag] || ''}">${tagLabels[item.tag] || item.tag}</span>
+                    </div>
                 </div>
             `).join('');
         }
@@ -1015,12 +1607,13 @@
         function renderCalls() {
             const container = document.getElementById('callsList');
             container.innerHTML = calls.map(item => `
-                <div class="roadmap-item">
-                    <div class="roadmap-status" style="background:rgba(204,10,10,0.15);color:var(--primary);">📢</div>
-                    <div class="roadmap-content">
-                        <h4>${item.text}</h4>
-                        <p><a href="${item.link}" target="_blank" style="color:var(--primary);text-decoration:none;">Tovább →</a></p>
+                <div class="call-item">
+                    <div class="icon"><i class="fas fa-bullhorn"></i></div>
+                    <div class="content">
+                        <h4>${item.title}</h4>
+                        <p>${item.desc || ''}</p>
                     </div>
+                    <a href="${item.link}" target="_blank" class="call-link">Tovább →</a>
                 </div>
             `).join('');
         }
@@ -1035,6 +1628,7 @@
                     <div class="leader-info">
                         <h4>${item.name}</h4>
                         <span>${item.rank}</span>
+                        <span class="rank-badge">${item.rank}</span>
                     </div>
                 </div>
             `).join('');
@@ -1050,12 +1644,27 @@
             `).join('');
         }
 
+        function renderKills() {
+            const container = document.getElementById('killList');
+            const sorted = [...killList].sort((a, b) => b.kills - a.kills).slice(0, 5);
+            const ranks = ['gold', 'silver', 'bronze', '', ''];
+            container.innerHTML = sorted.map((item, i) => `
+                <div class="kill-item">
+                    <div class="kill-rank ${ranks[i] || ''}">#${i+1}</div>
+                    <div class="kill-avatar">${item.name.charAt(0)}</div>
+                    <div class="kill-name">${item.name}</div>
+                    <div class="kill-count">${item.kills} <span>kill</span></div>
+                </div>
+            `).join('');
+        }
+
         function renderAll() {
             renderRoadmap();
             renderUpdates();
             renderCalls();
             renderLeaders();
             renderMontages();
+            renderKills();
         }
         renderAll();
 
@@ -1066,25 +1675,28 @@
             const t = document.getElementById('toast');
             t.textContent = msg;
             t.classList.add('show');
-            setTimeout(() => t.classList.remove('show'), 2500);
+            setTimeout(() => t.classList.remove('show'), 3000);
         }
 
         function addRoadmap() {
             const title = document.getElementById('roadmapTitle').value.trim();
+            const desc = document.getElementById('roadmapDesc').value.trim();
             const status = document.getElementById('roadmapStatus').value;
             if (!title) return showToast('❌ Add meg a címet!');
-            roadmap.push({ title, status });
+            roadmap.push({ title, desc: desc || 'Nincs leírás', status });
             setData('roadmap', roadmap);
             renderRoadmap();
             document.getElementById('roadmapTitle').value = '';
+            document.getElementById('roadmapDesc').value = '';
             showToast('✅ Roadmap hozzáadva!');
         }
 
         function addUpdate() {
             const title = document.getElementById('updateTitle').value.trim();
             const desc = document.getElementById('updateDesc').value.trim();
+            const tag = document.getElementById('updateTag').value;
             if (!title || !desc) return showToast('❌ Minden mezőt tölts ki!');
-            updates.unshift({ title, desc });
+            updates.unshift({ title, desc, tag });
             setData('updates', updates);
             renderUpdates();
             document.getElementById('updateTitle').value = '';
@@ -1093,13 +1705,15 @@
         }
 
         function addCall() {
-            const text = document.getElementById('callText').value.trim();
+            const title = document.getElementById('callTitle').value.trim();
+            const desc = document.getElementById('callDesc').value.trim();
             const link = document.getElementById('callLink').value.trim();
-            if (!text || !link) return showToast('❌ Minden mezőt tölts ki!');
-            calls.push({ text, link });
+            if (!title || !link) return showToast('❌ Cím és link kötelező!');
+            calls.push({ title, desc: desc || '', link });
             setData('calls', calls);
             renderCalls();
-            document.getElementById('callText').value = '';
+            document.getElementById('callTitle').value = '';
+            document.getElementById('callDesc').value = '';
             document.getElementById('callLink').value = '';
             showToast('✅ Felhívás hozzáadva!');
         }
@@ -1107,12 +1721,14 @@
         function addLeader() {
             const name = document.getElementById('leaderName').value.trim();
             const rank = document.getElementById('leaderRank').value.trim();
-            if (!name || !rank) return showToast('❌ Minden mezőt tölts ki!');
-            leaders.push({ name, rank, avatar: '' });
+            const avatar = document.getElementById('leaderAvatar').value.trim();
+            if (!name || !rank) return showToast('❌ Név és rang kötelező!');
+            leaders.push({ name, rank, avatar });
             setData('leaders', leaders);
             renderLeaders();
             document.getElementById('leaderName').value = '';
             document.getElementById('leaderRank').value = '';
+            document.getElementById('leaderAvatar').value = '';
             showToast('✅ Vezető hozzáadva!');
         }
 
@@ -1128,14 +1744,22 @@
             showToast('✅ Montage hozzáadva!');
         }
 
-        // Enter billentyű támogatás
+        function addKill() {
+            const name = document.getElementById('killName').value.trim();
+            const kills = parseInt(document.getElementById('killCount').value);
+            if (!name || isNaN(kills)) return showToast('❌ Név és szám kötelező!');
+            killList.push({ name, kills });
+            setData('killList', killList);
+            renderKills();
+            document.getElementById('killName').value = '';
+            document.getElementById('killCount').value = '';
+            showToast('✅ Kill toplista frissítve!');
+        }
+
+        // Enter támogatás
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' && e.target.closest('.admin-input')) {
-                const btns = document.querySelectorAll('.admin-btn');
-                const target = e.target.closest('.admin-input');
-                const idx = Array.from(target.parentElement.children).indexOf(target);
-                // Megpróbáljuk a megfelelő gombot megtalálni
-                const btn = target.parentElement.querySelector('.admin-btn');
+                const btn = e.target.closest('.admin-input').parentElement.querySelector('.admin-btn');
                 if (btn) btn.click();
             }
         });
@@ -1147,6 +1771,7 @@
         console.log('📢 Felhívások:', calls.length, 'elem');
         console.log('👑 Vezetőség:', leaders.length, 'fő');
         console.log('🎬 Montagek:', montages.length, 'db');
+        console.log('💀 Kill toplista:', killList.length, 'fő');
     </script>
 
 </body>
